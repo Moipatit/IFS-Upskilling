@@ -1,7 +1,7 @@
 // Function to retrieve chunks
 function retrieveChunks(chunks, question){
     // Words that should not affect the retrieval
-    const stopWords = ["which", "what", "where", "when", "who", "how", "the", "a", "an", "and", "or", "is", "are", "do", "does", "to", "of", "in", "for", "i", "can", "learn"];
+    const stopWords = ["which", "what", "where", "when", "who", "how", "the", "a", "an", "and", "or", "is", "are", "do", "does", "to", "of", "in", "for", "i", "can", "learn", "course", "courses", "recommend", "design"];
 
     //Preprocess the question
     let lowercaseQuestion = question.toLowerCase();
@@ -18,7 +18,8 @@ function retrieveChunks(chunks, question){
 
         // Comparing the chunks with the user input and increasing the score if there is a match
         filteredWords.forEach((word) => {
-            if (lowerChunkContent.includes(word)){
+            const regex = new RegExp(`\\b${word}\\b`, "i");
+            if (regex.test(lowerChunkContent)){
                 score++;
             }
         });

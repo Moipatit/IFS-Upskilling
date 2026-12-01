@@ -44,9 +44,62 @@
                     </pre>
                 </details>
             </section>
+
+            <section class="pipeline-explanation">
+                <h2>How the Retrieval pipeline works</h2>
+        
+                <div class="pipeline-step">
+                    <h3>1. Document Loading</h3>
+                    <p>The application loads the course information from a JSON file called courses.json
+                        Inside of the file are details about each course, including its title, description,
+                        difficulty level, duration and skills.
+                    </p>
+                </div>
+
+                <div class="pipeline-step">
+                    <h3>2. Chunking</h3>
+                    <p> Each course is divided into smaller sections called chunks. These chunks contain
+                        an overview, course details and skills. Chunking makes it easier for the application
+                        to find specific information without processing an entire course at once.
+                    </p>
+                </div>
+
+                <div class="pipeline-step">
+                    <h3>3. Information Retrieval</h3>
+                    <p> When a user submits a question, the retriever processes ut by removing common
+                        words and identifying important keywords. It compares these keywords with the 
+                        course chunks, assigns relevance scores and return the three highest scoring chunks. 
+                    </p>
+                </div>
+
+                <div class="pipeline-step">
+                    <h3>4. Prompt Augmentation</h3>
+                    <p>The prompt builder combines the original user question, system instructions and 
+                        retrieved course information into one augmented prompt. This gives the language model
+                        relevant context to use when generation its response.
+                    </p>
+                </div>
+
+                <div class="pipeline-step">
+                    <h3>5. Mock Language Model</h3>
+                    <p> A mock language model is used to simulate response generation without requiring an external 
+                        AI API, API key or additional usage costs. It uses predefined rules to generate responses
+                        for the supported course topics. This makes it possible to demonstrate and test the RAG pipeline
+                        locally.
+                    </p>
+                </div>
+
+                <div class="pipeline-step">
+                    <h3>6. Using a Real Language Model in Production</h3>
+                    <p> In a production RAG application, the mock language model would be replaced with a real language
+                        model accessed through am AI provider's API. The application would send the augmented prompt
+                        to the API and use the model's generated response. The API key would be stored securely on
+                        the backend using environment variables, rather than exposed in the frontend.
+                    </p>
+                </div>
+            </section>
         </main>
     </div>
-
     <script src="script.js"></script>
 </body>
 </html>
