@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deployment Monitoring Assistant</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="container">
+        <header>
+            <h1>Deployment Monitoring Assistant</h1>
+            <p>
+                Welcome to the AI Course Assistant.
+                Ask questions about available courses and 
+                receive helpful recommendations based on our
+                local course knowledge base.
+            </p>
+        </header>
+
+        <section class="assistant-section">
+            <h2>Ask the Course Assistant</h2>
+
+            <form id="question-form">
+                <label for="question-input">What would you like to learn?</label>
+                <textarea id="question-input" placeholder="Example: Which courses teach React?" rows="4"></textarea>
+                <button type="submit" id="ask-button">Ask Assistant</button>
+            </form>
+
+            <div class="response-section">
+                <h3>Assistant Response</h3>
+                <div id="response-container">
+
+                </div>
+            </div>
+        </section>
+
+        <section class="monitoring-section">
+            <h2>Monitoring Dashboard</h2>
+            
+            <div class="metrics-container">
+                
+                <div class="metric-card">
+                    <h3>Total Questions Asked</h3>
+                    <p id="total-questions">0</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Last Response Time</h3>
+                    <p id="response-time">0 ms</p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Cache Hits</h3>
+                    <p id="cache-hits"></p>
+                </div>
+
+                <div class="metric-card">
+                    <h3>Errors</h3>
+                    <p id="error-count">0</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="activity-section">
+            <h2>Activity Log</h2>
+            <div id="activity-log">
+                <p>No activity record yet.</p>
+            </div>
+        </section>
+
+        <section class="readiness-section">
+            <h2>Production Readiness Report</h2>
+
+            <p>Monitoring is important after deploying an application because it helps developers
+                identify performance problems, errors and unexpected behaviour. Monitoring allows
+                developers to understand how users interact with the application and identify areas 
+                that need improvement.
+            </p>
+
+            <p>Caching improves application performance by storing previously generated responses.
+                When a user submits the same question again, the application can return the saved 
+                response instead of repeating the retrieval process.
+            </p>
+
+            <p>Friendly error handling improves the user experience by providing clear messages when
+                something goes wrong/ It also prevents unexpected errors from interrupting the application's
+                normal operation.
+            </p>
+        </section>
+
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
