@@ -1,0 +1,54 @@
+// Local course knowledge base
+const courses = [
+    {
+        title: "Introduction to JavaScript",
+        description: "Learn the fundamentals of JavaScript, including variables, functions, arrays, objects and DOM manipulation.",
+        level: "Beginner",
+        skills: ["JavaScript", "Programming", "DOM Manipulation"]
+    },
+    {
+        title: "React Development",
+        description: "Learn how to build interactive user interfaces using React, components, props, state and hooks.",
+        level: "Intermediate",
+        skills: ["React", "JavaScript", "Components", "Hooks"]
+    },
+    {
+        title: "Introduction to Artificial Intelligence",
+        description: "Explore artificial intelligence concepts, machine learning fundamentals and practical AI applications.",
+        level: "Beginner",
+        skills: ["AI", "Machine Learning", "Python"]
+    },
+    {
+        title: "Software Testing",
+        description: "Understand software testing principles, test cases, debugging and automated testing techniques.",
+        level: "Intermediate",
+        skills: ["Testing", "Debugging", "Quality Assurance"]
+    },
+    {
+        title: "Database Management and SQL",
+        description: "Learn relational database concepts, SQL queries, database design and data management.",
+        level: "Beginner",
+        skills: ["SQL", "Databases", "Database Design"]
+    }
+];
+
+// Retrieve the courses that match the user's question
+function retrieveCourses(question){
+    const searchTerm = question.toLowerCase().split(/\s+/);
+
+    // Remove words that won't help with searching
+    const stopWords = ["which", "what", "are", "the", "is", "a", "an", "about", "teach", "learn"];
+    const keywords = searchTerm.filter(word => word.length > 2 && !stopWords.includes(word));
+
+    // Find courses that have a matching keyword
+    const matchingCourses = courses.filter(course => {
+        //combine the course information into one string
+        const courseContent = `${course.title} ${course.description} ${course.level} ${course.skills.join(" ")}`.toLowerCase();
+
+        return keywords.some(keyword => courseContent.includes(keyword));
+
+    });
+
+    // Return the top 3 matching courses
+    return matchingCourses.slice(0, 3);
+}
