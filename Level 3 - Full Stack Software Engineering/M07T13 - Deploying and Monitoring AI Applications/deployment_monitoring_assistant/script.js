@@ -52,3 +52,28 @@ function retrieveCourses(question){
     // Return the top 3 matching courses
     return matchingCourses.slice(0, 3);
 }
+
+
+// Generate a natural-language response using retrieved courses
+function generateResponse(question) {
+
+    // Fetch the relevant courses
+    const matchingCourses = retrieveCourses(question);
+
+    // Handle cases where no courses are found
+    if (matchingCourses.length === 0) {
+        return "I could not find a matching course. Try asking about JavaScript, React, AI, testing, or databases.";
+    }
+
+    // Start building the assistant's response
+    let response = "I found the following courses that may interest you:\n\n";
+    matchingCourses.forEach(course => {
+        response += `Course: ${course.title}\n`;
+        response += `Description: ${course.description}\n`;
+        response += `Level: ${course.level}\n`;
+        response += `Skills: ${course.skills.join(", ")}\n\n`;
+    });
+
+    // Return the completed response
+    return response;
+}
