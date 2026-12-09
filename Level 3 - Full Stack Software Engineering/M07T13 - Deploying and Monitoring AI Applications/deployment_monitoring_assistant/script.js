@@ -57,10 +57,8 @@ function retrieveCourses(question){
 // Generate a natural-language response using retrieved courses
 function generateResponse(question) {
 
-    // Fetch the relevant courses
+    // Fetch the relevant courses and handle cases where no courses are found
     const matchingCourses = retrieveCourses(question);
-
-    // Handle cases where no courses are found
     if (matchingCourses.length === 0) {
         return "I could not find a matching course. Try asking about JavaScript, React, AI, testing, or databases.";
     }
@@ -76,4 +74,27 @@ function generateResponse(question) {
 
     // Return the completed response
     return response;
+}
+
+// The application's monitoring metrics
+const metrics = {
+    totalQuestions: 0,
+    lastResponseTime: 0,
+    cacheHits: 0,
+    errors: 0
+};
+
+// Update the monitoring dashboard
+function updateDashboard(){
+    document.getElementById("total-questions").textContent = metrics.totalQuestions;
+    document.getElementById("response-time").textContent = `${metrics.lastResponseTime} ms`;
+    document.getElementById("cache-hits").textContent = metrics.cacheHits;
+    document.getElementById("error-count").textContent = metrics.errors;
+}
+
+// Records a question and its response time
+function recordQuestions(responseTime){
+    metrics.totalQuestions++;
+    metrics.lastResponseTime = responseTime;
+    updateDashboard();
 }
