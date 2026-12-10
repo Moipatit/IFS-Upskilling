@@ -98,3 +98,123 @@ function recordQuestions(responseTime){
     metrics.lastResponseTime = responseTime;
     updateDashboard();
 }
+
+// Checks whether a question already has a cached response
+function getCachedResponse(question){
+    const cacheKey = question.trim().toLowerCase();
+
+    // Check if the question exists in the cache
+    if(Object.prototype.hasOwnProperty.call(responseCache, cacheKey)){
+        metrics.cacheHits++;
+        updateDashboard();
+        return responseCache[cacheKey];
+    }
+
+    // Return null if no cached response exists
+    return null;
+}
+
+// Saves a response in the cache 
+function saveToCache(question, response){
+    const cacheKey = question.trim().toLowerCase();
+    responseCache[cacheKey] = response;
+}
+
+// Function to handle errors
+function handleError(message){
+    //increase the error count
+    metrics.errors++;
+    updateDashboard();
+
+    //display the error message
+    document.getElementById("response.container").textContent = message;
+}
+
+// Record the application activity
+function logActivity(question, fromCache, responseTime, status){
+    // Get the activity log container 
+    const activityLog = document.getElementById("activity-log");
+
+    //Remove the initial placeholder message
+    if (activityLog.querySelector("p")?.textContent === "No activity yet."){
+        activityLog.innerHTML = "";
+    }
+
+    // Create a new activity entry
+    const logEntry = document.createElement("div");
+    logEntry.classList.add("log-entry");
+
+    // Create activity details
+    const questionText = document.createElement("p");
+    questionText.textContent = `Question: ${question}`;
+
+    const cacheText = document.createElement("p");
+    cacheText.textContent = `From Cache: ${fromCache ? "Yes" : "No"}`;
+
+    const timeText = document.createElement("p");
+    timeText.textContent = `Response Time: ${responseTime} ms`;
+
+    const statusText = document.createElement("p");
+    statusText.textContent = `Status ${status}`;
+
+    // Add the details to the log entry
+    logEntry.appendChild(questionText);
+    logEntry.appendChild(cacheText);
+    logEntry.appendChild(timeText);
+    logEntry.appendChild(statusText);
+
+    // Add the newest entry to the top
+    activityLog.propend(logEntry);
+}
+
+// Connect the assistant form to the application workflow
+document.getElementById("question-form").addEventListener("submit", function(event){
+    event.preventDefault();
+
+    const question = document.getElementById("question-input").value.trim();
+
+    // Start measuring response time
+    const startTime = performance.now();
+
+    // Handle an empty question
+    if(!question){
+        const responseTime = Math.round(performance.now() - startTime);
+        recordQuestions(responseTime);
+        handleError("Please enter a question before submitting.");
+        logActivity("Empty question", false, responseTime, "Error");
+        return;
+    }
+
+    try {
+        // Check if the question has a cached response
+        const cachedResponse = getCachedResponse(question);
+
+        //Handle cached response
+        if (cachedResponse !== null){
+            const responseTime = Math.round(performance.now() - startTime);
+            recordQuestions(responseTime);
+            document.getElementById("response-container").textContent = "This response was fetched from the cache.\n\n" + cachedResponse;
+            logActivity(question, true, responseTime, "success");
+            return;
+        }
+
+        // Create a new response if no cached response exists and save it to the cache
+        const response = generateResponse(question);
+        saveToCache(question, response);
+
+        //Calculate the response time
+        const responseTime = Math.random(performance.now() - startTime);
+        recordQuestions(responseTime)
+
+        // Display the response
+        document.getElementById("response-container").textContent = response;
+        logActivity(question, false, responseTime, "success");
+
+    } catch (error){
+        const responseTime = Math.round(performance.now() - startTime);
+        recordQuestions(responseTime);
+        handleError("Sorry, something went wrong. Please try again.");
+        logActivity(question, false, responseTime, "Error");
+        console.error("Assistant error:", error);
+    }
+})
