@@ -34,10 +34,10 @@ const courses = [
 
 // Retrieve the courses that match the user's question
 function retrieveCourses(question){
-    const searchTerm = question.toLowerCase().split(/\s+/);
+    const searchTerm = question.toLowerCase().split(/\s+/).map(word => word.replace(/[^\w]/g, ""));
 
     // Remove words that won't help with searching
-    const stopWords = ["which", "what", "are", "the", "is", "a", "an", "about", "teach", "learn"];
+    const stopWords =  ["which", "what", "are", "the", "is", "a", "an", "about", "teach", "learn", "courses", "course"];
     const keywords = searchTerm.filter(word => word.length > 2 && !stopWords.includes(word));
 
     // Find courses that have a matching keyword
@@ -45,8 +45,14 @@ function retrieveCourses(question){
         //combine the course information into one string
         const courseContent = `${course.title} ${course.description} ${course.level} ${course.skills.join(" ")}`.toLowerCase();
 
-        return keywords.some(keyword => courseContent.includes(keyword));
+        // Extract words from the course information and count how many keywords match
+        const courseWords = courseContent.match(/\b[\w]+\b/g) || [];
+        const matchCount = keywords.filter(keyword => courseWords.includes(keyword)).length;
 
+        //Require at least 2 matches for questions that have multiple keywords
+        const minimumMatches = keywords.length > 1 ? 2 : 1;
+
+        return matchCount >= minimumMatches;
     });
 
     // Return the top 3 matching courses
@@ -99,6 +105,9 @@ function recordQuestions(responseTime){
     updateDashboard();
 }
 
+// Stores previously generated responses
+const responseCache = {};
+
 // Checks whether a question already has a cached response
 function getCachedResponse(question){
     const cacheKey = question.trim().toLowerCase();
@@ -127,7 +136,7 @@ function handleError(message){
     updateDashboard();
 
     //display the error message
-    document.getElementById("response.container").textContent = message;
+    document.getElementById("response-container").textContent = message;
 }
 
 // Record the application activity
@@ -164,7 +173,7 @@ function logActivity(question, fromCache, responseTime, status){
     logEntry.appendChild(statusText);
 
     // Add the newest entry to the top
-    activityLog.propend(logEntry);
+    activityLog.prepend(logEntry);
 }
 
 // Connect the assistant form to the application workflow
@@ -217,4 +226,4 @@ document.getElementById("question-form").addEventListener("submit", function(eve
         logActivity(question, false, responseTime, "Error");
         console.error("Assistant error:", error);
     }
-})
+});
